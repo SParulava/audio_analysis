@@ -15,6 +15,44 @@ pip install -e .
 uvicorn app.main:app --reload
 ```
 
+## Запуск через VS Code (локально)
+
+1. Откройте папку проекта в VS Code.
+2. Создайте и активируйте виртуальное окружение (можно в встроенном терминале):
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+```
+
+3. Убедитесь, что VS Code использует интерпретатор из `.venv` (Command Palette → `Python: Select Interpreter`).
+4. Запустите приложение через терминал:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+### Опционально: debug-конфигурация
+
+Создайте файл `.vscode/launch.json`:
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FastAPI (uvicorn)",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--reload"],
+      "jinja": true
+    }
+  ]
+}
+```
+
 ## Переменные окружения
 
 - `WHISPER_MODEL` — размер модели (по умолчанию `small`).
