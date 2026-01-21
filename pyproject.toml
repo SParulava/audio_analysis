@@ -1,0 +1,23 @@
+[project]
+name = "audio-analysis"
+version = "0.1.0"
+description = "Audio transcription and analytics service"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+  "python-multipart>=0.0.9",
+  "pydantic>=2.6",
+  "faster-whisper>=1.0.1",
+  "transformers>=4.39",
+  "torch>=2.1",
+]
+
+[project.optional-dependencies]
+example = ["pytest>=8.0"]
+
+[tool.uvicorn]
+factory = false
